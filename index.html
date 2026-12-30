@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDUPRENEUR | Kerangka Konsep, App &amp; Buku Saku (30 Halaman)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121033;
+            --brand-a: #4338ca;
+            --brand-b: #7e22ce;
+            --brand-c: #db2777;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at 12% 8%, rgba(126, 34, 206, 0.12), transparent 36%),
+                radial-gradient(circle at 88% 18%, rgba(219, 39, 119, 0.10), transparent 34%),
+                radial-gradient(circle at 50% 95%, rgba(14, 165, 233, 0.10), transparent 40%),
+                #f4f5ff;
+        }
+        .glass-sidebar {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(18px);
+        }
+        .app-gradient {
+            background: linear-gradient(125deg, #312e81 0%, #5b21b6 45%, #be185d 85%, #f59e0b 140%);
+            position: relative;
+            overflow: hidden;
+        }
+        .app-gradient::after {
+            content: "";
+            position: absolute;
+            inset: -40% auto auto -15%;
+            width: 320px;
+            height: 320px;
+            border-radius: 999px;
+            background: radial-gradient(circle, rgba(255,255,255,0.22), transparent 70%);
+            pointer-events: none;
+        }
+        .card-hover {
+            transition: transform 0.25s cubic-bezier(.22,1,.36,1), box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 22px 40px -16px rgba(67, 56, 202, 0.28);
+            border-color: rgba(124, 58, 237, 0.35);
+        }
+        .nav-pill-active {
+            background: linear-gradient(135deg, #4338ca 0%, #7e22ce 100%);
+            color: #fff !important;
+            box-shadow: 0 10px 22px -8px rgba(67, 56, 202, 0.55);
+        }
+        .bab-active {
+            background: linear-gradient(135deg, #eef2ff 0%, #fae8ff 100%);
+            border-color: #6366f1 !important;
+            color: #312e81;
+            font-weight: 700;
+            box-shadow: 0 6px 16px -10px rgba(79,70,229,0.45);
+        }
+        .page-btn-active {
+            background: linear-gradient(135deg, #4338ca 0%, #7e22ce 100%);
+            color: #fff;
+            border-color: transparent;
+            box-shadow: 0 6px 14px -6px rgba(79,70,229,0.55);
+        }
+        .book-sheet {
+            background: linear-gradient(180deg, #fffdf9 0%, #ffffff 28%);
+            box-shadow: inset 6px 0 16px -12px rgba(49, 46, 129, 0.22), 0 18px 36px -22px rgba(18, 16, 51, 0.25);
+        }
+        .concept-node {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .concept-node:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 24px -10px rgba(49,46,129,0.28);
+        }
+        @keyframes popIn {
+            from { opacity: 0; transform: translateY(10px) scale(0.99); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .pop-in { animation: popIn 0.28s cubic-bezier(.22,1,.36,1) forwards; }
+        @media print {
+            aside, header, nav, .no-print { display: none !important; }
+            body { background: #fff !important; }
+            .book-sheet { box-shadow: none !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- SIDEBAR DESKTOP -->
+    <aside class="hidden lg:flex lg:flex-col w-72 shrink-0 glass-sidebar border-r border-indigo-100/90 sticky top-0 h-screen p-5 justify-between shadow-sm">
+        <div class="space-y-4 overflow-y-auto pr-1">
+            <div onclick="openModule('home')" class="flex items-center gap-3 cursor-pointer px-1 group">
+                <img src="WhatsApp Image 2026-12-30 at 18.19.46.jpeg" alt="Logo EDUPRENEUR" class="w-11 h-11 rounded-2xl shrink-0 shadow-lg bg-white p-1 object-contain group-hover:scale-105 transition">
+                <div>
+                    <h1 class="font-extrabold text-lg tracking-tight text-indigo-950 leading-none">EDU<span class="text-violet-600">PRENEUR</span></h1>
+                    <p class="text-[10px] font-bold text-indigo-400 tracking-wider uppercase mt-0.5">Learn • Plan • Build</p>
+                </div>
+            </div>
+
+            <nav class="space-y-1 text-xs font-semibold text-slate-600">
+                <button data-nav="home" onclick="openModule('home')" class="side-btn nav-pill-active w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl transition">🏠 Beranda &amp; Gambar 1</button>
+                <button data-nav="bukusaku" onclick="openModule('bukusaku')" class="side-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-gradient-to-r from-amber-50 to-orange-50 text-amber-950 border border-amber-200/70 hover:from-amber-100 transition">📖 Buku Saku (30 Hal.)</button>
+                <div class="pt-2.5 pb-1 px-3 text-[10px] uppercase tracking-widest font-bold text-slate-400">7 Fitur Utama</div>
+                <button data-nav="mentor" onclick="openModule('mentor')" class="side-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl hover:bg-indigo-50/80 transition">🤖 1. AI Business Mentor</button>
+                <button data-nav="planner" onclick="openModule('planner')" class="side-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl hover:bg-indigo-50/80 transition">📘 2. Structured Business Plan</button>
+                <button data-nav="simulasi" onclick="openModule('simulasi')" class="side-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl hover:bg-indigo-50/80 transition">🎮 3. Business Simulation Room</button>
+                <button data-nav="trend" onclick="openModule('trend')" class="side-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl hover:bg-indigo-50/80 transition">📊 4. Trend &amp; Market Analysis</button>
+                <button data-nav="evaluasi" onclick="openModule('evaluasi')" class="side-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl hover:bg-indigo-50/80 transition">🏆 5. Investor Readiness Eval</button>
+                <button data-nav="gamifikasi" onclick="openModule('gamifikasi')" class="side-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl hover:bg-indigo-50/80 transition">⚡ 6. Gamification System</button>
+                <button data-nav="forum" onclick="openModule('forum')" class="side-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl hover:bg-indigo-50/80 transition">💬 7. Collaborative Forum</button>
+            </nav>
+        </div>
+
+        <div class="bg-gradient-to-br from-indigo-950 via-violet-950 to-fuchsia-950 text-white rounded-2xl p-4 space-y-2.5 shadow-lg mt-3 border border-white/10">
+            <div class="flex justify-between text-xs">
+                <span id="sideLevel" class="font-bold text-amber-300">Lv.1 · Pemula</span>
+                <span id="sideXP" class="font-mono text-emerald-300 font-bold">0 XP</span>
+            </div>
+            <div class="w-full h-2 bg-white/15 rounded-full overflow-hidden">
+                <div id="sideBar" class="h-full bg-gradient-to-r from-amber-300 via-pink-400 to-emerald-400 rounded-full transition-all duration-500" style="width: 10%"></div>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-indigo-200">
+                <span id="sideRewards">0/3 Reward Terbuka</span>
+                <span id="sideBookProg" class="font-mono text-amber-200">1/30 Hal</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MOBILE HEADER -->
+    <header class="lg:hidden sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-indigo-100 px-4 py-3 flex items-center justify-between">
+        <div onclick="openModule('home')" class="flex items-center gap-2 cursor-pointer">
+            <img src="WhatsApp Image 2026-12-30 at 18.19.46.jpeg" alt="Logo EDUPRENEUR" class="w-8 h-8 rounded-xl shrink-0 shadow-sm bg-white p-0.5 object-contain">
+            <span class="font-extrabold text-indigo-950">EDU<span class="text-violet-600">PRENEUR</span></span>
+        </div>
+        <div class="flex items-center gap-2">
+            <button onclick="openModule('gamifikasi')" class="text-xs font-bold bg-amber-100 text-amber-900 px-2.5 py-1 rounded-full">⚡ <span id="mobXP">0 XP</span></button>
+            <button onclick="openModule('bukusaku')" class="text-xs font-bold bg-indigo-50 text-indigo-800 px-2.5 py-1 rounded-full">📖 Saku</button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto pb-24 lg:pb-10 space-y-6">
+
+        <!-- HOME + GAMBAR 1 KERANGKA KONSEP -->
+        <section id="view-home" class="module-view pop-in space-y-6">
+            <div class="app-gradient rounded-3xl p-6 sm:p-9 text-white shadow-xl flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
+                <div class="space-y-3 max-w-2xl relative z-10">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <img src="WhatsApp Image 2026-12-30 at 18.19.46.jpeg" alt="Logo EDUPRENEUR" class="h-11 rounded-xl shrink-0 shadow-lg bg-white px-2.5 py-1 object-contain">
+                        <span class="inline-block bg-white/20 backdrop-blur px-3 py-1 rounded-full text-xs font-semibold">✨ Sistem Pembelajaran Bisnis Berbasis Panduan</span>
+                        <span class="inline-block bg-amber-300/25 border border-amber-200/40 text-amber-100 px-3 py-1 rounded-full text-xs font-semibold">30 Halaman Buku Saku</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight tracking-tight">EDUPRENEUR · Ekosistem 7 Fitur Terintegrasi</h2>
+                    <p class="text-sm text-indigo-50/90 leading-relaxed">Menghubungkan <strong>Buku Saku 6 Bab × 5 Halaman</strong>, mentor adaptif, perencanaan terstruktur, simulasi risiko, analitik tren, evaluasi investor, gamifikasi, dan forum kolaborasi <strong>Nadhira, Sofia &amp; Taqi</strong>.</p>
+                </div>
+                <div class="flex flex-wrap gap-3 shrink-0 relative z-10">
+                    <button onclick="openModule('bukusaku')" class="bg-amber-300 hover:bg-amber-200 text-indigo-950 font-extrabold text-sm px-5 py-3.5 rounded-2xl shadow-lg transition">📖 Buka Buku Saku</button>
+                    <button onclick="openModule('forum')" class="bg-white/15 hover:bg-white/25 backdrop-blur border border-white/30 text-white font-bold text-sm px-5 py-3.5 rounded-2xl transition">Forum Diskusi →</button>
+                </div>
+            </div>
+
+            <!-- KPI SNAPSHOT -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+                <div class="bg-white/90 rounded-2xl p-4 border border-indigo-100 shadow-sm">
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Buku Saku</p>
+                    <p class="text-2xl font-extrabold text-indigo-950 mt-1">30 Hal.</p>
+                    <p class="text-[11px] text-violet-600 font-semibold">6 Bab × 5 Halaman</p>
+                </div>
+                <div class="bg-white/90 rounded-2xl p-4 border border-indigo-100 shadow-sm">
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Fitur Terhubung</p>
+                    <p class="text-2xl font-extrabold text-indigo-950 mt-1">7 Modul</p>
+                    <p class="text-[11px] text-emerald-600 font-semibold">End-to-End Flow</p>
+                </div>
+                <div class="bg-white/90 rounded-2xl p-4 border border-indigo-100 shadow-sm">
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Skor Investor</p>
+                    <p id="homeScore" class="text-2xl font-extrabold text-indigo-950 mt-1">0/100</p>
+                    <p class="text-[11px] text-amber-600 font-semibold">Readiness Index</p>
+                </div>
+                <div class="bg-white/90 rounded-2xl p-4 border border-indigo-100 shadow-sm">
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Tim Forum</p>
+                    <p class="text-2xl font-extrabold text-indigo-950 mt-1">3 Aktif</p>
+                    <p class="text-[11px] text-pink-600 font-semibold">Nadhira · Sofia · Taqi</p>
+                </div>
+            </div>
+
+            <!-- GAMBAR 1: KERANGKA KONSEP INTERAKTIF -->
+            <div class="bg-white/95 rounded-3xl p-6 border border-indigo-100 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-full">Diagram Alur Terintegrasi</span>
+                        <h3 class="font-extrabold text-lg text-indigo-950 mt-1">Gambar 1. Kerangka Konsep EDUPRENEUR</h3>
+                    </div>
+                    <p class="text-xs text-slate-500">Klik node mana pun untuk melompat ke fitur</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center text-center text-xs">
+                    <div class="md:col-span-3 space-y-2.5">
+                        <button onclick="openModule('bukusaku')" class="concept-node w-full bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 rounded-2xl p-3.5 font-bold text-amber-950">📖 Input &amp; Buku Saku<br><span class="text-[10px] font-normal text-amber-800">6 Bab × 5 Halaman</span></button>
+                        <button onclick="openModule('trend')" class="concept-node w-full bg-gradient-to-br from-teal-50 to-cyan-50 border border-teal-200 rounded-2xl p-3.5 font-semibold text-teal-950">📊 4. Trend &amp; Market Analysis<br><span class="text-[10px] font-normal text-teal-700">Peluang &amp; Konsumen</span></button>
+                    </div>
+                    <div class="md:col-span-6 space-y-2.5 relative">
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button onclick="openModule('mentor')" class="concept-node bg-gradient-to-br from-violet-50 to-purple-50 border border-violet-200 rounded-2xl p-3.5 font-bold text-violet-950">🤖 1. AI Business Mentor<br><span class="text-[10px] font-normal text-violet-700">Adaptif &amp; Mindset</span></button>
+                            <button onclick="openModule('planner')" class="concept-node bg-gradient-to-br from-indigo-50 to-blue-50 border border-indigo-200 rounded-2xl p-3.5 font-bold text-indigo-950">📘 2. Structured Plan<br><span class="text-[10px] font-normal text-indigo-700">BMC, HPP &amp; BEP</span></button>
+                        </div>
+                        <button onclick="openModule('simulasi')" class="concept-node w-full bg-gradient-to-r from-amber-50 via-orange-50 to-rose-50 border border-orange-200 rounded-2xl p-3.5 font-bold text-orange-950">🎮 3. Business Simulation Room → Uji Keputusan, Risiko &amp; Kompetisi</button>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button onclick="openModule('gamifikasi')" class="concept-node bg-gradient-to-br from-pink-50 to-rose-50 border border-pink-200 rounded-2xl p-3.5 font-bold text-pink-950">⚡ 6. Gamification System<br><span class="text-[10px] font-normal text-pink-700">XP, Level &amp; Reward</span></button>
+                            <button onclick="openModule('forum')" class="concept-node bg-gradient-to-br from-sky-50 to-indigo-50 border border-sky-200 rounded-2xl p-3.5 font-bold text-sky-950">💬 7. Collaborative Forum<br><span class="text-[10px] font-normal text-sky-700">Nadhira · Sofia · Taqi</span></button>
+                        </div>
+                    </div>
+                    <div class="md:col-span-3">
+                        <button onclick="openModule('evaluasi')" class="concept-node w-full h-full min-h-[142px] bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-700 text-white rounded-2xl p-4 font-extrabold flex flex-col items-center justify-center gap-1.5 shadow-md">
+                            <span class="text-3xl">🏆</span>
+                            <span>5. Investor Readiness Evaluation</span>
+                            <span class="text-[10px] font-normal text-emerald-50">Skor, Validasi &amp; Umpan Balik</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7 KARTU FITUR -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div onclick="openModule('mentor')" class="card-hover cursor-pointer bg-white/95 rounded-3xl p-5 border border-indigo-100 space-y-2.5">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-700 text-white text-xl flex items-center justify-center shadow">🤖</div>
+                    <h3 class="font-bold text-indigo-950">1. AI Business Mentor</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">Pendamping adaptif yang menganalisis kondisi usaha, memberi rekomendasi strategis, dan menguatkan mindset kewirausahaan.</p>
+                </div>
+                <div onclick="openModule('planner')" class="card-hover cursor-pointer bg-white/95 rounded-3xl p-5 border border-indigo-100 space-y-2.5">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 to-blue-700 text-white text-xl flex items-center justify-center shadow">📘</div>
+                    <h3 class="font-bold text-indigo-950">2. Structured Business Planning System</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">Panduan sistematis dari ide, kelayakan pasar, pemasaran, operasional, hingga proyeksi keuangan &amp; BEP.</p>
+                </div>
+                <div onclick="openModule('simulasi')" class="card-hover cursor-pointer bg-white/95 rounded-3xl p-5 border border-indigo-100 space-y-2.5">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-600 text-white text-xl flex items-center justify-center shadow">🎮</div>
+                    <h3 class="font-bold text-indigo-950">3. Business Simulation Room</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">Simulasi interaktif menghadapi perubahan pasar, risiko usaha, dan strategi kompetitif.</p>
+                </div>
+                <div onclick="openModule('trend')" class="card-hover cursor-pointer bg-white/95 rounded-3xl p-5 border border-indigo-100 space-y-2.5">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-teal-500 to-cyan-600 text-white text-xl flex items-center justify-center shadow">📊</div>
+                    <h3 class="font-bold text-indigo-950">4. Trend &amp; Market Analysis System</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">Analitik tren pasar &amp; perilaku konsumen untuk membaca peluang dan menyesuaikan strategi.</p>
+                </div>
+                <div onclick="openModule('evaluasi')" class="card-hover cursor-pointer bg-white/95 rounded-3xl p-5 border border-indigo-100 space-y-2.5">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-green-700 text-white text-xl flex items-center justify-center shadow">🏆</div>
+                    <h3 class="font-bold text-indigo-950">5. Investor Readiness Evaluation</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">Mengukur kualitas plan, model usaha, potensi keuntungan, dan komunikasi bisnis untuk menarik investor.</p>
+                </div>
+                <div onclick="openModule('gamifikasi')" class="card-hover cursor-pointer bg-white/95 rounded-3xl p-5 border border-indigo-100 space-y-2.5">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pink-500 to-rose-600 text-white text-xl flex items-center justify-center shadow">⚡</div>
+                    <h3 class="font-bold text-indigo-950">6. Gamification Learning System</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">Tantangan, poin, level, dan reward digital untuk menjaga motivasi serta konsistensi belajar.</p>
+                </div>
+                <div onclick="openModule('forum')" class="card-hover cursor-pointer bg-gradient-to-r from-indigo-950 via-violet-900 to-fuchsia-900 text-white rounded-3xl p-5 sm:col-span-2 lg:col-span-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-md">
+                    <div>
+                        <h3 class="font-bold text-base">💬 7. Collaborative Learning Forum</h3>
+                        <p class="text-xs text-indigo-200 mt-0.5">Diskusi aktif bersama <strong>Nadhira</strong>, <strong>Sofia</strong>, dan <strong>Taqi</strong> untuk bertukar ide, memberi masukan, dan membangun jejaring.</p>
+                    </div>
+                    <span class="shrink-0 bg-amber-300 text-indigo-950 font-extrabold text-xs px-5 py-2.5 rounded-xl text-center">Buka Forum →</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- BUKU SAKU BISNIS (6 BAB × 5 HALAMAN = 30 HALAMAN) -->
+        <section id="view-bukusaku" class="module-view hidden pop-in space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 no-print">
+                <div class="flex items-center gap-3">
+                    <button onclick="openModule('home')" class="bg-white border border-indigo-100 text-indigo-700 font-bold text-xs px-3.5 py-2 rounded-xl shadow-sm">← Kembali</button>
+                    <h2 class="text-xl font-extrabold text-indigo-950">📖 Buku Saku Perencanaan Bisnis (6 Bab × 5 Halaman)</h2>
+                </div>
+                <button onclick="window.print()" class="bg-indigo-950 hover:bg-indigo-900 text-amber-300 font-bold text-xs px-4 py-2.5 rounded-xl shadow">🖨️ Cetak / PDF</button>
+            </div>
+
+            <!-- Progress Baca Buku Saku -->
+            <div class="bg-white/90 rounded-2xl p-4 border border-indigo-100 shadow-sm space-y-2 no-print">
+                <div class="flex justify-between text-xs font-bold text-indigo-950">
+                    <span>Progres Baca Buku Saku</span>
+                    <span id="bookReadCount" class="text-violet-600 font-mono">1 / 30 Halaman Dibuka</span>
+                </div>
+                <div class="w-full h-2.5 bg-indigo-50 rounded-full overflow-hidden">
+                    <div id="bookReadBar" class="h-full bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 rounded-full transition-all duration-300" style="width: 3.3%"></div>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-5 items-start">
+                <div class="lg:col-span-4 bg-white/95 rounded-3xl p-4 border border-indigo-100 shadow-sm space-y-1.5 no-print">
+                    <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400 px-3 pb-1">Daftar Bab (Masing-masing 5 Hal.)</p>
+                    <button onclick="showBab(0, 0)" id="bab-btn-0" class="bab-btn bab-active w-full text-left text-xs px-3.5 py-3 rounded-2xl border border-transparent">Bab 1 · Mindset &amp; Validasi Ide</button>
+                    <button onclick="showBab(1, 0)" id="bab-btn-1" class="bab-btn w-full text-left text-xs px-3.5 py-3 rounded-2xl border border-transparent">Bab 2 · Kanvas Model Bisnis</button>
+                    <button onclick="showBab(2, 0)" id="bab-btn-2" class="bab-btn w-full text-left text-xs px-3.5 py-3 rounded-2xl border border-transparent">Bab 3 · Riset &amp; Strategi Harga</button>
+                    <button onclick="showBab(3, 0)" id="bab-btn-3" class="bab-btn w-full text-left text-xs px-3.5 py-3 rounded-2xl border border-transparent">Bab 4 · HPP, Margin &amp; BEP</button>
+                    <button onclick="showBab(4, 0)" id="bab-btn-4" class="bab-btn w-full text-left text-xs px-3.5 py-3 rounded-2xl border border-transparent">Bab 5 · Arus Kas &amp; Risiko</button>
+                    <button onclick="showBab(5, 0)" id="bab-btn-5" class="bab-btn w-full text-left text-xs px-3.5 py-3 rounded-2xl border border-transparent">Bab 6 · Pitch Deck Investor</button>
+                </div>
+
+                <div class="lg:col-span-8 book-sheet rounded-3xl p-6 sm:p-8 border border-indigo-100 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-indigo-100/80 pb-3">
+                        <span id="babTag" class="text-xs font-extrabold bg-amber-100 text-amber-950 px-3 py-1 rounded-full">BAB 1 · HALAMAN 1 DARI 5</span>
+                        <span id="globalPageTag" class="text-[11px] font-mono text-slate-500">Halaman 1 / 30</span>
+                    </div>
+
+                    <div id="pageTabs" class="flex flex-wrap gap-2 no-print"></div>
+
+                    <div class="space-y-1">
+                        <h3 id="babTitle" class="text-xl sm:text-2xl font-extrabold text-indigo-950"></h3>
+                        <p id="pageSubtitle" class="text-sm font-bold text-violet-600"></p>
+                    </div>
+
+                    <div id="babContent" class="space-y-4 text-sm text-slate-700 leading-relaxed min-h-[150px]"></div>
+
+                    <div class="bg-gradient-to-r from-indigo-50/90 to-purple-50/70 border border-indigo-100 rounded-2xl p-4 space-y-1.5">
+                        <p class="text-xs font-extrabold text-indigo-950 uppercase">✅ Checklist Aksi Halaman Ini:</p>
+                        <ul id="babChecklist" class="list-disc pl-5 text-xs text-indigo-900 space-y-1"></ul>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-2 no-print">
+                        <button onclick="prevPage()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl transition">← Hal. Sebelumnya</button>
+                        <button id="babActionBtn" onclick="openModule('planner')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition">Praktikkan →</button>
+                        <button onclick="nextPage()" class="app-gradient hover:opacity-95 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition">Hal. Berikutnya →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. GAMIFICATION -->
+        <section id="view-gamifikasi" class="module-view hidden pop-in space-y-5">
+            <button onclick="openModule('home')" class="bg-white border border-indigo-100 text-indigo-700 font-bold text-xs px-3.5 py-2 rounded-xl">← Kembali</button>
+            <div class="app-gradient text-white rounded-3xl p-6 shadow-lg flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div class="relative z-10">
+                    <span class="text-xs bg-white/20 px-3 py-1 rounded-full font-semibold">⚡ Gamification Learning System</span>
+                    <h2 id="gLevelTitle" class="text-2xl font-extrabold mt-2">Level 1 · Pemula</h2>
+                    <p class="text-xs text-indigo-100">Selesaikan tantangan untuk mengumpulkan poin XP dan membuka reward digital.</p>
+                </div>
+                <div class="bg-white/15 backdrop-blur px-5 py-3 rounded-2xl text-right relative z-10">
+                    <p class="text-[10px] uppercase opacity-80">Total Poin</p>
+                    <p id="gXP" class="text-3xl font-extrabold text-amber-300">0 XP</p>
+                </div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-5">
+                <div class="bg-white/95 rounded-3xl p-6 border border-indigo-100 shadow-sm space-y-3">
+                    <h3 class="font-bold text-indigo-950">🎯 Tantangan Aktif</h3>
+                    <div id="questList" class="space-y-2.5"></div>
+                </div>
+                <div class="bg-white/95 rounded-3xl p-6 border border-indigo-100 shadow-sm space-y-3">
+                    <h3 class="font-bold text-indigo-950">🏅 Reward Digital</h3>
+                    <div id="rewardList" class="space-y-2.5"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 1. AI MENTOR -->
+        <section id="view-mentor" class="module-view hidden pop-in space-y-5">
+            <button onclick="openModule('home')" class="bg-white border border-indigo-100 text-indigo-700 font-bold text-xs px-3.5 py-2 rounded-xl">← Kembali</button>
+            <div class="bg-white/95 rounded-3xl p-6 border border-indigo-100 shadow-sm space-y-4">
+                <h2 class="text-xl font-extrabold text-indigo-950">🤖 AI Business Mentor</h2>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="quickAsk('Analisis kondisi usaha baru dengan modal terbatas')" class="text-xs bg-violet-50 text-violet-700 font-semibold px-3 py-1.5 rounded-full hover:bg-violet-100">Analisis modal terbatas</button>
+                    <button onclick="quickAsk('Bagaimana cara menghitung BEP?')" class="text-xs bg-indigo-50 text-indigo-700 font-semibold px-3 py-1.5 rounded-full hover:bg-indigo-100">Cara hitung BEP</button>
+                    <button onclick="quickAsk('Tips memperkuat mindset kewirausahaan')" class="text-xs bg-pink-50 text-pink-700 font-semibold px-3 py-1.5 rounded-full hover:bg-pink-100">Mindset usaha</button>
+                </div>
+                <div id="chatBox" class="h-72 overflow-y-auto bg-indigo-50/40 rounded-2xl p-4 space-y-3 text-sm border border-indigo-100">
+                    <div class="bg-white border border-indigo-100 p-3.5 rounded-2xl max-w-lg"><p class="text-[11px] font-bold text-violet-600 mb-1">AI Business Mentor</p><p>Halo! Ceritakan kondisi usahamu agar aku bisa memberi rekomendasi strategis.</p></div>
+                </div>
+                <div class="flex gap-2">
+                    <input id="chatInput" type="text" onkeydown="if(event.key==='Enter') sendChat()" placeholder="Tanya soal strategi, harga, risiko, atau pitching..." class="flex-1 bg-slate-50 border border-indigo-200 rounded-2xl px-4 py-3 text-sm">
+                    <button onclick="sendChat()" class="app-gradient text-white font-bold px-5 py-3 rounded-2xl text-sm">Kirim</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. STRUCTURED BUSINESS PLANNER -->
+        <section id="view-planner" class="module-view hidden pop-in space-y-5">
+            <button onclick="openModule('home')" class="bg-white border border-indigo-100 text-indigo-700 font-bold text-xs px-3.5 py-2 rounded-xl">← Kembali</button>
+            <div class="grid lg:grid-cols-2 gap-5">
+                <div class="bg-white/95 rounded-3xl p-6 border border-indigo-100 shadow-sm space-y-3">
+                    <h3 class="font-bold text-indigo-950">📘 Structured Business Planning System</h3>
+                    <input id="bpName" type="text" placeholder="Nama Usaha / Ide Produk" class="w-full bg-indigo-50/40 border border-indigo-200 rounded-2xl p-3 text-sm">
+                    <textarea id="bpValue" rows="2" placeholder="Kelayakan pasar & keunggulan produk..." class="w-full bg-indigo-50/40 border border-indigo-200 rounded-2xl p-3 text-sm"></textarea>
+                    <input id="bpOps" type="text" placeholder="Strategi pemasaran & struktur operasional..." class="w-full bg-indigo-50/40 border border-indigo-200 rounded-2xl p-3 text-sm">
+                    <button onclick="savePlan()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs px-5 py-2.5 rounded-xl">Simpan Rencana (+75 XP)</button>
+                </div>
+                <div class="bg-white/95 rounded-3xl p-6 border border-indigo-100 shadow-sm space-y-4">
+                    <h3 class="font-bold text-indigo-950">🧮 Proyeksi Keuangan &amp; Kalkulator BEP</h3>
+                    <div class="grid grid-cols-3 gap-3">
+                        <div><label class="text-[11px] font-bold text-slate-500">Biaya Tetap</label><input id="bpFixed" type="number" value="3000000" oninput="calcBEP()" class="w-full mt-1 bg-slate-50 border border-indigo-200 rounded-xl p-2 text-xs font-mono"></div>
+                        <div><label class="text-[11px] font-bold text-slate-500">Harga Jual</label><input id="bpPrice" type="number" value="25000" oninput="calcBEP()" class="w-full mt-1 bg-slate-50 border border-indigo-200 rounded-xl p-2 text-xs font-mono"></div>
+                        <div><label class="text-[11px] font-bold text-slate-500">HPP / unit</label><input id="bpVar" type="number" value="12000" oninput="calcBEP()" class="w-full mt-1 bg-slate-50 border border-indigo-200 rounded-xl p-2 text-xs font-mono"></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-gradient-to-br from-indigo-500 to-violet-600 text-white rounded-2xl p-4"><p class="text-[11px] opacity-80">BEP (Unit)</p><p id="bepUnits" class="text-xl font-extrabold">231 unit</p></div>
+                        <div class="bg-gradient-to-br from-emerald-500 to-teal-600 text-white rounded-2xl p-4"><p class="text-[11px] opacity-80">BEP (Omzet)</p><p id="bepRp" class="text-xl font-extrabold">Rp 5.775.000</p></div>
+                    </div>
+                    <p id="bepNote" class="text-xs text-slate-500"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. BUSINESS SIMULATION ROOM -->
+        <section id="view-simulasi" class="module-view hidden pop-in space-y-5">
+            <div class="flex justify-between items-center flex-wrap gap-3">
+                <button onclick="openModule('home')" class="bg-white border border-indigo-100 text-indigo-700 font-bold text-xs px-3.5 py-2 rounded-xl">← Kembali</button>
+                <div class="bg-indigo-950 text-amber-300 font-mono text-xs font-bold px-4 py-2 rounded-full">Kas: <span id="simCash">Rp 10.000.000</span></div>
+            </div>
+            <div class="bg-white/95 rounded-3xl p-6 border border-indigo-100 shadow-sm space-y-4">
+                <span class="text-xs font-bold bg-orange-100 text-orange-700 px-3 py-1 rounded-full">Business Simulation Room · Skenario Risiko</span>
+                <h2 class="text-lg font-extrabold text-indigo-950">Harga bahan baku naik 20% saat kompetitor tetap memakai harga lama. Keputusanmu?</h2>
+                <div class="grid md:grid-cols-3 gap-4">
+                    <button onclick="playSim('a')" class="card-hover text-left bg-rose-50 border border-rose-200 rounded-2xl p-4"><p class="font-bold text-sm text-rose-900">A. Turunkan Kualitas</p><p class="text-xs text-rose-700 mt-1">Margin aman sesaat, loyalitas turun.</p></button>
+                    <button onclick="playSim('b')" class="card-hover text-left bg-emerald-50 border border-emerald-200 rounded-2xl p-4"><p class="font-bold text-sm text-emerald-900">B. Paket Bundling</p><p class="text-xs text-emerald-700 mt-1">Jaga kualitas &amp; naikkan nilai transaksi.</p></button>
+                    <button onclick="playSim('c')" class="card-hover text-left bg-amber-50 border border-amber-200 rounded-2xl p-4"><p class="font-bold text-sm text-amber-900">C. Naikkan Harga 25%</p><p class="text-xs text-amber-700 mt-1">Berisiko kehilangan pembeli awal.</p></button>
+                </div>
+                <div id="simFeedback" class="hidden p-4 rounded-2xl text-sm"></div>
+            </div>
+        </section>
+
+        <!-- 4. TREND & MARKET ANALYSIS -->
+        <section id="view-trend" class="module-view hidden pop-in space-y-5">
+            <button onclick="openModule('home')" class="bg-white border border-indigo-100 text-indigo-700 font-bold text-xs px-3.5 py-2 rounded-xl">← Kembali</button>
+            <div class="bg-white/95 rounded-3xl p-6 border border-indigo-100 shadow-sm space-y-3">
+                <h2 class="text-xl font-extrabold text-indigo-950">📊 Trend &amp; Market Analysis System</h2>
+                <p class="text-sm text-slate-600">Membaca peluang pasar dan tingkat persaingan sektor agar strategi bisnis tetap relevan.</p>
+                <div class="h-72"><canvas id="trendChart"></canvas></div>
+            </div>
+        </section>
+
+        <!-- 5. INVESTOR READINESS EVALUATION -->
+        <section id="view-evaluasi" class="module-view hidden pop-in space-y-5">
+            <div class="flex justify-between items-center flex-wrap gap-3">
+                <button onclick="openModule('home')" class="bg-white border border-indigo-100 text-indigo-700 font-bold text-xs px-3.5 py-2 rounded-xl">← Kembali</button>
+                <button onclick="checkEval()" class="app-gradient text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow">Evaluasi Kesiapan Investor</button>
+            </div>
+            <div class="grid md:grid-cols-3 gap-5">
+                <div class="app-gradient text-white rounded-3xl p-6 text-center"><p class="text-xs uppercase opacity-80 relative z-10">Skor Kesiapan</p><p id="evalScore" class="text-6xl font-extrabold my-2 relative z-10">0</p><span id="evalLabel" class="bg-white/20 px-4 py-1 rounded-full text-xs font-bold relative z-10">Belum Dievaluasi</span></div>
+                <div id="evalTips" class="md:col-span-2 bg-white/95 rounded-3xl p-6 border border-indigo-100 shadow-sm text-sm text-slate-600 flex flex-col justify-center">Klik <strong>Evaluasi Kesiapan Investor</strong> untuk melihat umpan balik kualitas plan, model usaha, potensi untung, dan komunikasi bisnis.</div>
+            </div>
+        </section>
+
+        <!-- 7. COLLABORATIVE LEARNING FORUM -->
+        <section id="view-forum" class="module-view hidden pop-in space-y-5">
+            <button onclick="openModule('home')" class="bg-white border border-indigo-100 text-indigo-700 font-bold text-xs px-3.5 py-2 rounded-xl">← Kembali</button>
+            <div class="bg-white/95 rounded-3xl p-6 border border-indigo-100 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="text-xl font-extrabold text-indigo-950">💬 Collaborative Learning Forum</h2>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="text-xs font-bold bg-indigo-100 text-indigo-800 px-2.5 py-1 rounded-full">Nadhira</span>
+                        <span class="text-xs font-bold bg-pink-100 text-pink-800 px-2.5 py-1 rounded-full">Sofia</span>
+                        <span class="text-xs font-bold bg-violet-100 text-violet-800 px-2.5 py-1 rounded-full">Taqi</span>
+                    </div>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <input id="fAuthor" type="text" placeholder="Namamu (mis: Nadhira / Sofia / Taqi)" class="sm:w-52 bg-slate-50 border border-indigo-200 rounded-2xl px-4 py-2.5 text-sm">
+                    <input id="fText" type="text" placeholder="Bagikan ide, minta masukan, atau bangun jejaring..." class="flex-1 bg-slate-50 border border-indigo-200 rounded-2xl px-4 py-2.5 text-sm">
+                    <button onclick="addForumPost()" class="app-gradient text-white font-bold px-5 py-2.5 rounded-2xl text-sm">Posting</button>
+                </div>
+                <div id="forumList" class="space-y-3"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MOBILE BOTTOM NAV -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-indigo-100 px-3 py-2 flex items-center justify-around z-40">
+        <button onclick="openModule('home')" class="text-[10px] font-bold text-indigo-700 flex flex-col items-center">🏠<span>Home</span></button>
+        <button onclick="openModule('bukusaku')" class="text-[10px] font-bold text-slate-500 flex flex-col items-center">📖<span>Saku</span></button>
+        <button onclick="openModule('simulasi')" class="text-[10px] font-bold text-slate-500 flex flex-col items-center">🎮<span>Simulasi</span></button>
+        <button onclick="openModule('gamifikasi')" class="text-[10px] font-bold text-slate-500 flex flex-col items-center">⚡<span>Misi</span></button>
+        <button onclick="openModule('forum')" class="text-[10px] font-bold text-slate-500 flex flex-col items-center">💬<span>Forum</span></button>
+    </nav>
+
+    <script>
+        const BUKU_SAKU = [
+            {
+                title: "Bab 1 · Mindset Entrepreneur & Validasi Ide",
+                actionText: "Tanya AI Mentor →",
+                actionTarget: "mentor",
+                pages: [
+                    { sub: "Hal. 1 — Memahami Masalah Nyata Pelanggan", html: `<p>Bisnis yang bertahan lama jarang dimulai dari produk yang sekadar terlihat keren, melainkan dari <strong>masalah nyata</strong> yang benar-benar mengganggu calon pelanggan setiap hari. Sebelum mengeluarkan modal produksi, pastikan kamu mampu menjawab siapa yang merasakan masalah tersebut dan seberapa mendesak solusinya dibutuhkan.</p>`, checklist: ["Tulis 1 masalah utama yang sering dikeluhkan orang di sekitarmu", "Jelaskan kenapa solusi yang ada sekarang belum cukup memuaskan"] },
+                    { sub: "Hal. 2 — Pola Pikir Eksperimen (Growth Mindset)", html: `<p>Dalam dunia wirausaha, kegagalan kecil bukanlah akhir dari proyek, melainkan <strong>data eksperimen</strong> untuk memperbaiki produk dan strategi. Alih-alih menunggu produk sempurna 100%, rilis versi awal yang sederhana (<em>Minimum Viable Product</em>) dan perbaiki berdasarkan umpan balik pembeli pertama.</p>`, checklist: ["Tetapkan 1 eksperimen jualan minggu ini", "Catat 3 masukan paling sering dari calon pembeli"] },
+                    { sub: "Hal. 3 — Teknik Wawancara Calon Pembeli", html: `<p>Jangan langsung bertanya <em>'Apakah kamu mau beli produk saya?'</em> karena orang cenderung menjawab sopan. Tanyakan pengalaman masa lalu mereka: bagaimana cara mereka mengatasi masalah itu selama ini, berapa biaya yang biasa dikeluarkan, dan bagian mana yang paling merepotkan.</p>`, checklist: ["Siapkan 5 pertanyaan terbuka tanpa mengarahkan jawaban", "Wawancarai minimal 10 orang sesuai target pasar"] },
+                    { sub: "Hal. 4 — Validasi dengan Pre-Order (PO)", html: `<p>Bukti validasi paling kuat bukanlah pujian, melainkan <strong>transaksi nyata</strong>. Sistem <em>Pre-Order</em> membantumu menguji minat pasar sekaligus mengamankan arus kas awal tanpa menumpuk stok barang yang belum tentu laku.</p>`, checklist: ["Buat penawaran Pre-Order untuk 10–20 pembeli pertama", "Tentukan batas waktu PO dan estimasi pengiriman"] },
+                    { sub: "Hal. 5 — Keputusan: Lanjut, Ubah Arah, atau Berhenti", html: `<p>Setelah uji coba selesai, evaluasi hasilnya secara objektif. Jika minat tinggi dan pembeli mau memesan ulang, lanjutkan ke tahap perencanaan model bisnis. Jika belum sesuai target, lakukan <em>pivot</em> (ubah segmen pembeli atau bentuk penawaran) sebelum menambah modal.</p>`, checklist: ["Evaluasi jumlah pemesan dibanding target awal", "Putuskan langkah perbaikan sebelum masuk Bab 2"] }
+                ]
+            },
+            {
+                title: "Bab 2 · Kanvas Model Bisnis (BMC)",
+                actionText: "Buka Business Plan →",
+                actionTarget: "planner",
+                pages: [
+                    { sub: "Hal. 1 — Gambaran Besar 1 Halaman", html: `<p><em>Business Model Canvas</em> (BMC) memetakan seluruh cara kerja usahamu dalam satu halaman agar mudah dipahami oleh tim maupun investor. Dengan BMC, kamu bisa melihat keterkaitan antara produk, pelanggan, biaya, dan sumber pendapatan secara utuh.</p>`, checklist: ["Siapkan 1 lembar kertas atau template digital BMC", "Pastikan seluruh tim memahami visi usaha yang sama"] },
+                    { sub: "Hal. 2 — Customer Segments & Value Proposition", html: `<p><strong>Customer Segments</strong> menentukan siapa kelompok pembeli utamamu secara spesifik (usia, profesi, kebiasaan belanja). Sementara itu, <strong>Value Proposition</strong> menjelaskan keunggulan unik yang membuat mereka memilihmu dibanding kompetitor.</p>`, checklist: ["Tentukan 1 segmen pembeli paling potensial", "Rumuskan 1 kalimat jelas keunggulan produkmu"] },
+                    { sub: "Hal. 3 — Channels & Customer Relationships", html: `<p><strong>Channels</strong> adalah jalur untuk menjangkau dan mengirim produk ke pembeli (WhatsApp, media sosial, marketplace, atau toko fisik). <strong>Customer Relationships</strong> mengatur cara menjaga pembeli lama agar terus kembali (poin loyalitas, sapaan personal, atau layanan purna jual).</p>`, checklist: ["Pilih 2 kanal penjualan utama untuk tahap awal", "Buat 1 strategi sederhana menjaga pelanggan tetap"] },
+                    { sub: "Hal. 4 — Key Activities, Resources & Partners", html: `<p>Petakan aktivitas harian terpenting agar usaha berjalan lancar, sumber daya utama yang dimiliki (alat, keterampilan, sistem), serta mitra strategis seperti pemasok bahan baku atau jasa kurir lokal yang membantu menekan biaya.</p>`, checklist: ["Daftarkan 2 pemasok cadangan untuk keamanan stok", "Tulis pembagian tugas utama antar anggota tim"] },
+                    { sub: "Hal. 5 — Revenue Streams & Cost Structure", html: `<p>Bagian bawah BMC merangkum dari mana uang masuk (<strong>Revenue Streams</strong>) dan ke mana uang keluar (<strong>Cost Structure</strong>). Pastikan struktur biaya tidak membebani arus kas dan setiap jalur pendapatan memiliki margin yang sehat.</p>`, checklist: ["Identifikasi semua sumber pemasukan utama & tambahan", "Pisahkan daftar biaya tetap dan biaya variabel"] }
+                ]
+            },
+            {
+                title: "Bab 3 · Riset Pasar & Strategi Harga",
+                actionText: "Lihat Tren Pasar →",
+                actionTarget: "trend",
+                pages: [
+                    { sub: "Hal. 1 — Mengukur Peluang & Ukuran Pasar", html: `<p>Riset pasar tidak harus mahal. Kamu bisa memulai dari data sederhana: seberapa banyak calon pembeli potensial di area jangkauanmu, seberapa sering mereka membeli produk serupa, dan apakah tren permintaannya sedang naik atau turun.</p>`, checklist: ["Amati tren pencarian produk di media sosial & marketplace", "Catat waktu ramai (musim/jam) pembelian"] },
+                    { sub: "Hal. 2 — Analisis 3 Kompetitor Terdekat", html: `<p>Pilih minimal 3 kompetitor yang menyasar pembeli serupa. Amati harga, kemasan, cara promosi, dan terutama <strong>ulasan negatif</strong> pelanggan mereka—karena celah kekurangan kompetitor adalah peluang keunggulanmu.</p>`, checklist: ["Buat tabel perbandingan harga 3 kompetitor", "Catat 2 kekurangan kompetitor yang bisa kamu perbaiki"] },
+                    { sub: "Hal. 3 — Tiga Patokan Menentukan Harga Jual", html: `<p>Jangan menentukan harga secara asal. Kombinasikan tiga patokan: (1) <strong>HPP/biaya produksi</strong> agar tidak rugi, (2) <strong>harga pasar kompetitor</strong> agar tetap bersaing, dan (3) <strong>daya beli & nilai manfaat</strong> di mata pelanggan.</p>`, checklist: ["Pastikan harga jual di atas HPP + biaya operasional", "Uji persepsi harga ke minimal 5 calon pembeli"] },
+                    { sub: "Hal. 4 — Strategi Anti Perang Harga & Bundling", html: `<p>Menurunkan harga terus-menerus hanya akan menggerus keuntungan. Alternatif yang lebih sehat adalah membuat <strong>paket bundling</strong>, bonus kecil yang bernilai tinggi, atau kemasan yang lebih rapi sehingga pembeli merasa untung tanpa merusak margin.</p>`, checklist: ["Rancang 1 paket bundling produk utama + pelengkap", "Hitung margin bersih dari paket bundling tersebut"] },
+                    { sub: "Hal. 5 — Promosi Hemat Berbasis Konten", html: `<p>Di era digital, promosi tidak selalu butuh iklan mahal. Konten edukatif singkat, cerita di balik pembuatan produk, serta testimoni asli pelanggan terbukti efektif membangun kepercayaan dan meningkatkan konversi penjualan.</p>`, checklist: ["Jadwalkan 3 konten edukasi/testimoni minggu ini", "Sertakan ajakan bertindak (CTA) yang jelas di tiap konten"] }
+                ]
+            },
+            {
+                title: "Bab 4 · HPP, Margin & Titik Impas (BEP)",
+                actionText: "Buka Kalkulator BEP →",
+                actionTarget: "planner",
+                pages: [
+                    { sub: "Hal. 1 — Menghitung Harga Pokok Produksi (HPP)", html: `<p><strong>HPP</strong> adalah seluruh biaya langsung untuk menghasilkan 1 unit produk, meliputi bahan baku, bumbu/komponen tambahan, kemasan, dan label. Kesalahan umum pebisnis pemula adalah lupa menghitung biaya kemasan dan ongkos kirim bahan.</p>`, checklist: ["Rinci seluruh bahan baku hingga satuan gram/pcs", "Masukkan biaya kemasan dan stiker ke dalam HPP"] },
+                    { sub: "Hal. 2 — Memisahkan Biaya Tetap & Variabel", html: `<p><strong>Biaya Tetap</strong> jumlahnya tidak berubah walau penjualan naik atau turun (sewa tempat, kuota internet, langganan aplikasi, gaji tetap). <strong>Biaya Variabel</strong> berubah mengikuti jumlah produksi (bahan baku dan kemasan).</p>`, checklist: ["Buat daftar seluruh pengeluaran tetap bulanan", "Pisahkan total biaya variabel per unit produk"] },
+                    { sub: "Hal. 3 — Margin Kontribusi & Laba Kotor", html: `<p><strong>Margin Kontribusi</strong> adalah selisih antara Harga Jual dan HPP per unit. Uang inilah yang digunakan untuk menutup biaya tetap bulanan terlebih dahulu sebelum menjadi laba bersih usaha.</p><div class='bg-indigo-50 border border-indigo-200 p-3 rounded-xl font-mono text-xs text-indigo-950'>Margin Kontribusi = Harga Jual − HPP per Unit</div>`, checklist: ["Hitung margin kontribusi produk terlarismu", "Cek apakah persentase margin cukup untuk promosi"] },
+                    { sub: "Hal. 4 — Rumus & Contoh Perhitungan BEP", html: `<p><strong>Break-Even Point (BEP)</strong> menunjukkan jumlah minimum produk yang harus terjual agar usaha tidak rugi dan belum untung (balik modal operasional bulanan).</p><div class='bg-indigo-50 border border-indigo-200 p-4 rounded-2xl font-mono text-xs text-indigo-950'>BEP (Unit) = Biaya Tetap ÷ (Harga Jual − HPP per Unit)<br>Contoh: Rp 3.000.000 ÷ (Rp 25.000 − Rp 12.000) = 231 Unit</div>`, checklist: ["Masukkan angkanya ke Kalkulator BEP di Modul 2", "Uji skenario jika harga bahan naik 10%"] },
+                    { sub: "Hal. 5 — Target Penjualan Harian dari BEP", html: `<p>Setelah mengetahui BEP bulanan (misalnya 231 unit), bagi dengan jumlah hari operasional (misal 25 hari). Artinya, kamu minimal harus menjual <strong>10 unit per hari</strong> agar aman dari kerugian, dan penjualan di atas itu barulah keuntungan.</p>`, checklist: ["Tetapkan target penjualan minimal harian", "Evaluasi pencapaian target setiap akhir pekan"] }
+                ]
+            },
+            {
+                title: "Bab 5 · Pencatatan Arus Kas & Manajemen Risiko",
+                actionText: "Masuk Simulasi →",
+                actionTarget: "simulasi",
+                pages: [
+                    { sub: "Hal. 1 — Aturan Emas: Pisahkan Uang Usaha & Pribadi", html: `<p>Usaha yang ramai pembeli tetap bisa kehabisan modal apabila pemiliknya sering memakai uang kas untuk keperluan pribadi tanpa dicatat. Pisahkan rekening atau dompet usaha sejak hari pertama dan tetapkan gaji tetap untuk diri sendiri.</p>`, checklist: ["Siapkan 1 rekening atau dompet digital khusus usaha", "Tetapkan tanggal rutin untuk evaluasi kas"] },
+                    { sub: "Hal. 2 — Pencatatan Kas Masuk & Keluar Harian", html: `<p>Biasakan mencatat setiap transaksi segera setelah terjadi, sekecil apa pun nominalnya. Format sederhana cukup berisi 4 kolom: <strong>Tanggal, Keterangan, Uang Masuk, Uang Keluar, dan Saldo Akhir</strong>.</p>`, checklist: ["Catat seluruh transaksi hari ini tanpa ditunda", "Simpan foto struk pembelian bahan baku"] },
+                    { sub: "Hal. 3 — Mengelola Risiko Kenaikan Bahan Baku", html: `<p>Harga bahan baku bisa melonjak sewaktu-waktu. Mitigasi terbaik adalah memiliki lebih dari satu pemasok, membeli stok dalam jumlah efisien saat harga stabil, serta menyisihkan dana cadangan usaha.</p>`, checklist: ["Sisihkan 15–20% laba bersih untuk dana cadangan", "Simpan kontak minimal 2 pemasok alternatif"] },
+                    { sub: "Hal. 4 — Laporan Laba Rugi Sederhana Bulanan", html: `<p>Di akhir bulan, jumlahkan seluruh penjualan lalu kurangi total HPP dan biaya tetap. Hasilnya membantumu melihat dengan jujur apakah usaha benar-benar menghasilkan laba atau hanya terlihat ramai di permukaan.</p>`, checklist: ["Hitung total omzet, HPP, dan biaya tetap bulan ini", "Bandingkan laba bersih bulan ini dengan bulan lalu"] },
+                    { sub: "Hal. 5 — Disiplin Evaluasi & Perbaikan Strategi", html: `<p>Jadikan laporan keuangan sebagai kompas keputusan. Produk mana yang paling menguntungkan? Pengeluaran mana yang bisa dihemat? Keputusan bisnis yang berbasis data jauh lebih aman daripada mengandalkan perkiraan semata.</p>`, checklist: ["Pilih 1 biaya yang bisa diefisiensikan bulan depan", "Uji keputusanmu di Business Simulation Room"] }
+                ]
+            },
+            {
+                title: "Bab 6 · Pitch Deck & Kesiapan Investor",
+                actionText: "Evaluasi Investor →",
+                actionTarget: "evaluasi",
+                pages: [
+                    { sub: "Hal. 1 — Apa yang Sebenarnya Dicari Investor?", html: `<p>Investor tidak hanya membeli produk yang bagus, tetapi menanam modal pada <strong>potensi pertumbuhan, logika keuangan, dan kualitas tim</strong>. Mereka ingin yakin bahwa modal yang diberikan akan kembali berlipat dengan risiko yang terukur.</p>`, checklist: ["Siapkan bukti traksi/penjualan awal sekecil apa pun", "Pastikan pembagian peran tim jelas dan solid"] },
+                    { sub: "Hal. 2 — Slide Inti 1–2: Problem, Solution & Market", html: `<p>Buka presentasi dengan masalah yang paling terasa bagi pelanggan, lalu perkenalkan produkmu sebagai solusi yang paling relevan. Lanjutkan dengan menunjukkan ukuran pasar dan tren pertumbuhan yang mendukung.</p>`, checklist: ["Buat 1 slide kuat yang membandingkan masalah vs solusi", "Cantumkan data ukuran target pasar yang realistis"] },
+                    { sub: "Hal. 3 — Slide Inti 3–4: Business Model & Keuangan", html: `<p>Jelaskan secara singkat bagaimana bisnismu menghasilkan uang, berapa harga jual dan HPP-nya, kapan mencapai BEP, serta proyeksi pertumbuhan dalam 6 hingga 12 bulan ke depan.</p>`, checklist: ["Pastikan angka HPP, margin, dan BEP konsisten", "Siapkan alasan logis atas setiap asumsi penjualan"] },
+                    { sub: "Hal. 4 — Slide Inti 5: Team, Roadmap & Kebutuhan Dana", html: `<p>Tutup pitch deck dengan rencana penggunaan dana yang spesifik (misal: 40% produksi, 35% pemasaran, 25% pengembangan sistem) beserta target pencapaian (<em>milestone</em>) yang akan diraih.</p>`, checklist: ["Rinci alokasi dana investasi dalam persentase", "Tulis target pencapaian untuk 3, 6, dan 12 bulan"] },
+                    { sub: "Hal. 5 — Latihan Presentasi & Tanya Jawab (Q&A)", html: `<p>Latih penyampaian pitch deck maksimal <strong>5 menit</strong> agar ringkas dan padat. Antisipasi pertanyaan kritis seperti cara menghadapi kompetitor besar, risiko gagal bayar, serta rencana ekspansi.</p>`, checklist: ["Rekam latihan presentasi dan cek durasinya", "Cek skor kesiapanmu di menu Investor Readiness Eval"] }
+                ]
+            }
+        ];
+
+        let currentBab = 0;
+        let currentPage = 0;
+
+        let state = JSON.parse(localStorage.getItem('edupreneur_concept_v3')) || {
+            xp: 0, plan: false, simulasi: false, forumDone: false, simCash: 10000000, score: 0,
+            readPages: ["0-0"],
+            forum: [
+                { name: "Taqi", role: "Lead Strategist", time: "Baru saja", text: "Teman-teman, untuk validasi ide awal lebih efektif pakai kuesioner online atau langsung tawarkan Pre-Order ke 15 orang terdekat dulu ya?" },
+                { name: "Nadhira", role: "Ops & Risk", time: "10 menit lalu", text: "Kalau dari pengalamanku, wawancara singkat dulu lalu uji Pre-Order paling cepat kelihatan mana yang benar-benar siap bayar." },
+                { name: "Sofia", role: "Finance & BEP", time: "45 menit lalu", text: "Setuju! Dan jangan lupa pisahkan kas usaha dan uang pribadi sejak awal supaya hitungan HPP & BEP tetap akurat." }
+            ]
+        };
+
+        function save() { localStorage.setItem('edupreneur_concept_v3', JSON.stringify(state)); renderAll(); }
+        function gainXP(pts) { state.xp += pts; save(); }
+
+        function showBab(babIdx, pageIdx = 0) {
+            currentBab = babIdx;
+            currentPage = pageIdx;
+            const key = `${babIdx}-${pageIdx}`;
+            if (!state.readPages.includes(key)) {
+                state.readPages.push(key);
+                save();
+            }
+
+            const b = BUKU_SAKU[babIdx];
+            const p = b.pages[pageIdx];
+            const globalNum = babIdx * 5 + pageIdx + 1;
+
+            document.getElementById('babTag').innerText = `BAB ${babIdx + 1} · HALAMAN ${pageIdx + 1} DARI 5`;
+            document.getElementById('globalPageTag').innerText = `Halaman ${globalNum} / 30`;
+            document.getElementById('babTitle').innerText = b.title;
+            document.getElementById('pageSubtitle').innerText = p.sub;
+            document.getElementById('babContent').innerHTML = p.html;
+            document.getElementById('babChecklist').innerHTML = p.checklist.map(c => `<li>${c}</li>`).join('');
+
+            const act = document.getElementById('babActionBtn');
+            act.innerText = b.actionText;
+            act.onclick = () => openModule(b.actionTarget);
+
+            document.querySelectorAll('.bab-btn').forEach((btn, i) => btn.classList.toggle('bab-active', i === babIdx));
+
+            document.getElementById('pageTabs').innerHTML = b.pages.map((_, i) => {
+                const isRead = state.readPages.includes(`${babIdx}-${i}`);
+                return `<button onclick="showBab(${babIdx}, ${i})" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${i === pageIdx ? 'page-btn-active' : (isRead ? 'bg-indigo-50/90 border-indigo-200 text-indigo-800' : 'bg-white border-indigo-100 text-slate-600 hover:bg-indigo-50')}">
+                    Hal ${i + 1}${isRead && i !== pageIdx ? ' ·' : ''}
+                </button>`;
+            }).join('');
+            renderBookProgress();
+        }
+
+        function renderBookProgress() {
+            const count = state.readPages.length;
+            const pct = Math.max(3.3, (count / 30) * 100);
+            const rc = document.getElementById('bookReadCount');
+            const rb = document.getElementById('bookReadBar');
+            const sb = document.getElementById('sideBookProg');
+            if (rc) rc.innerText = `${count} / 30 Halaman Dibuka`;
+            if (rb) rb.style.width = `${pct}%`;
+            if (sb) sb.innerText = `${count}/30 Hal`;
+        }
+
+        function nextPage() {
+            if (currentPage < 4) showBab(currentBab, currentPage + 1);
+            else showBab((currentBab + 1) % BUKU_SAKU.length, 0);
+        }
+
+        function prevPage() {
+            if (currentPage > 0) showBab(currentBab, currentPage - 1);
+            else showBab((currentBab - 1 + BUKU_SAKU.length) % BUKU_SAKU.length, 4);
+        }
+
+        function renderAll() {
+            const lv = Math.floor(state.xp / 100) + 1;
+            const title = lv >= 3 ? "Entrepreneur" : lv === 2 ? "Perintis" : "Pemula";
+            const rewards = [
+                { name: "Badge Perintis Plan", req: 75, unlocked: state.plan || state.xp >= 75 },
+                { name: "Badge Krisis Solver", req: 150, unlocked: state.simulasi || state.xp >= 150 },
+                { name: "Sertifikat Siap Pitch", req: 200, unlocked: state.score >= 75 || state.xp >= 200 }
+            ];
+            const unlockedCount = rewards.filter(r => r.unlocked).length;
+
+            document.getElementById('sideLevel').innerText = `Lv.${lv} · ${title}`;
+            document.getElementById('sideXP').innerText = `${state.xp} XP`;
+            document.getElementById('sideBar').style.width = `${Math.min(100, (state.xp % 100) || (state.xp > 0 ? 100 : 10))}%`;
+            document.getElementById('sideRewards').innerText = `${unlockedCount}/3 Reward Terbuka`;
+            document.getElementById('mobXP').innerText = `${state.xp} XP`;
+            document.getElementById('homeScore').innerText = `${state.score}/100`;
+            document.getElementById('simCash').innerText = `Rp ${state.simCash.toLocaleString('id-ID')}`;
+
+            document.getElementById('gLevelTitle').innerText = `Level ${lv} · ${title}`;
+            document.getElementById('gXP').innerText = `${state.xp} XP`;
+
+            const quests = [
+                { label: "Simpan draf di Structured Business Plan", done: state.plan, pts: "+75 XP" },
+                { label: "Selesaikan 1 skenario di Business Simulation Room", done: state.simulasi, pts: "+75 XP" },
+                { label: "Berikan 1 diskusi di Collaborative Forum", done: state.forumDone, pts: "+25 XP" }
+            ];
+            document.getElementById('questList').innerHTML = quests.map(q => `
+                <div class="flex items-center justify-between p-3 rounded-2xl border ${q.done ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-slate-50 border-slate-200 text-slate-700'} text-xs">
+                    <span class="font-semibold">${q.done ? '✓ ' : '○ '}${q.label}</span>
+                    <span class="font-mono font-bold">${q.pts}</span>
+                </div>
+            `).join('');
+
+            document.getElementById('rewardList').innerHTML = rewards.map(r => `
+                <div class="flex items-center justify-between p-3 rounded-2xl border ${r.unlocked ? 'bg-amber-50 border-amber-300 text-amber-950' : 'bg-slate-50 border-slate-200 text-slate-400'} text-xs">
+                    <span class="font-bold">${r.unlocked ? '🏅 ' : '🔒 '}${r.name}</span>
+                    <span class="font-mono">${r.unlocked ? 'Terbuka' : r.req + ' XP'}</span>
+                </div>
+            `).join('');
+            renderBookProgress();
+        }
+
+        function openModule(id) {
+            document.querySelectorAll('.module-view').forEach(v => v.classList.add('hidden'));
+            document.getElementById(`view-${id}`).classList.remove('hidden');
+            document.querySelectorAll('.side-btn').forEach(b => { b.classList.remove('nav-pill-active'); if (b.dataset.nav === id) b.classList.add('nav-pill-active'); });
+            if (id === 'trend' && window.trendChartObj) setTimeout(() => window.trendChartObj.resize(), 60);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        function calcBEP() {
+            const fixed = Number(document.getElementById('bpFixed').value) || 0, price = Number(document.getElementById('bpPrice').value) || 0, varC = Number(document.getElementById('bpVar').value) || 0;
+            const margin = price - varC;
+            if (margin <= 0) { document.getElementById('bepUnits').innerText = "N/A"; document.getElementById('bepRp').innerText = "N/A"; document.getElementById('bepNote').innerHTML = `<span class="text-rose-600 font-bold">Harga jual harus di atas HPP!</span>`; return; }
+            const unit = Math.ceil(fixed / margin);
+            document.getElementById('bepUnits').innerText = `${unit.toLocaleString('id-ID')} unit`;
+            document.getElementById('bepRp').innerText = `Rp ${(unit * price).toLocaleString('id-ID')}`;
+            document.getElementById('bepNote').innerHTML = `Margin kontribusi: <strong>Rp ${margin.toLocaleString('id-ID')} / unit</strong>`;
+        }
+        function savePlan() { if (!state.plan) { state.plan = true; gainXP(75); } alert("Rencana bisnis & proyeksi BEP tersimpan!"); }
+        function quickAsk(t) { document.getElementById('chatInput').value = t; sendChat(); }
+        function sendChat() {
+            const inp = document.getElementById('chatInput'), msg = inp.value.trim(); if (!msg) return;
+            const box = document.getElementById('chatBox');
+            box.innerHTML += `<div class="app-gradient text-white p-3 rounded-2xl max-w-md ml-auto">${msg}</div>`; inp.value = '';
+            const l = msg.toLowerCase();
+            let ans = "Fokus pada validasi masalah pelanggan, margin di atas HPP, dan pencatatan arus kas rutin.";
+            if (l.includes('bep')) ans = "BEP (unit) = Biaya Tetap ÷ (Harga Jual − HPP). Cek kalkulator di fitur Structured Business Plan.";
+            else if (l.includes('modal')) ans = "Mulai dengan pre-order/validasi pasar, manfaatkan kanal organik, dan hindari stok berlebih.";
+            else if (l.includes('mindset')) ans = "Perlakukan setiap kegagalan kecil sebagai data eksperimen untuk memperbaiki model bisnis.";
+            setTimeout(() => { box.innerHTML += `<div class="bg-white border border-indigo-100 p-3.5 rounded-2xl max-w-lg"><p class="text-[11px] font-bold text-violet-600 mb-1">AI Business Mentor</p><p>${ans}</p></div>`; box.scrollTop = box.scrollHeight; }, 250);
+        }
+        function playSim(opt) {
+            const fb = document.getElementById('simFeedback'); fb.classList.remove('hidden');
+            if (opt === 'b') { state.simCash = 11600000; fb.className = "p-4 rounded-2xl text-sm bg-emerald-50 border border-emerald-200 text-emerald-900"; fb.innerHTML = `<strong>Strategis!</strong> Bundling menjaga kualitas &amp; menaikkan nilai transaksi. Kas: <strong>Rp 11.600.000</strong>.`; }
+            else if (opt === 'a') { state.simCash = 9100000; fb.className = "p-4 rounded-2xl text-sm bg-rose-50 border border-rose-200 text-rose-900"; fb.innerHTML = `<strong>Risiko Tinggi.</strong> Kualitas turun membuat loyalitas melemah. Kas: <strong>Rp 9.100.000</strong>.`; }
+            else { state.simCash = 8700000; fb.className = "p-4 rounded-2xl text-sm bg-amber-50 border border-amber-200 text-amber-900"; fb.innerHTML = `<strong>Kurang Tepat.</strong> Kenaikan mendadak memicu perpindahan ke kompetitor. Kas: <strong>Rp 8.700.000</strong>.`; }
+            if (!state.simulasi) { state.simulasi = true; gainXP(75); } else save();
+        }
+        function checkEval() {
+            let s = 0, tips = [];
+            if (state.plan) s += 45; else tips.push("Lengkapi Structured Business Planning System");
+            if (state.simulasi) s += 35; else tips.push("Uji keputusan di Business Simulation Room");
+            if (state.forumDone) s += 20; else tips.push("Aktifkan komunikasi di Collaborative Forum");
+            state.score = s; save();
+            document.getElementById('evalScore').innerText = s;
+            document.getElementById('evalLabel').innerText = s >= 75 ? "Siap Investor!" : "Perlu Penguatan";
+            document.getElementById('evalTips').innerHTML = tips.length === 0 ? `<p class="text-emerald-700 font-bold">🎉 Rencana bisnis, simulasi, dan komunikasi sudah kuat untuk menarik investor.</p>` : `<ul class="list-disc pl-5 space-y-1">${tips.map(t => `<li>${t}</li>`).join('')}</ul>`;
+        }
+        function renderForum() {
+            document.getElementById('forumList').innerHTML = state.forum.map(i => `
+                <div class="bg-gradient-to-r from-indigo-50/70 to-white border border-indigo-100 rounded-2xl p-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-1">
+                        <div class="flex items-center gap-2">
+                            <strong class="text-indigo-950">${i.name}</strong>
+                            ${i.role ? `<span class="bg-violet-100 text-violet-700 text-[10px] font-bold px-2 py-0.5 rounded-full">${i.role}</span>` : ''}
+                        </div>
+                        <span class="text-slate-400">${i.time}</span>
+                    </div>
+                    <p class="text-sm text-slate-700">${i.text}</p>
+                </div>
+            `).join('');
+        }
+        function addForumPost() {
+            const name = document.getElementById('fAuthor').value.trim() || "Anggota", text = document.getElementById('fText').value.trim(); if (!text) return;
+            state.forum.unshift({ name, role: "Kontributor", time: "Baru saja", text }); document.getElementById('fText').value = '';
+            if (!state.forumDone) state.forumDone = true;
+            gainXP(25); renderForum();
+        }
+        window.trendChartObj = new Chart(document.getElementById('trendChart').getContext('2d'), {
+            type: 'bar',
+            data: { labels: ['F&B Sehat', 'Fashion Lokal', 'Produk Digital', 'Agribisnis', 'Jasa Kreatif'], datasets: [{ label: 'Minat Pasar (%)', data: [42, 30, 48, 25, 36], backgroundColor: '#4f46e5', borderRadius: 10 }, { label: 'Persaingan (%)', data: [28, 35, 24, 18, 27], backgroundColor: '#db2777', borderRadius: 10 }] },
+            options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
+        });
+        showBab(0, 0); calcBEP(); renderForum(); renderAll();
+    </script>
+</body>
+</html>
